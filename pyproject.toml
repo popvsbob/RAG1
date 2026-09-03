@@ -1,0 +1,38 @@
+[project]
+name = "trip-rag"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "fastapi>=0.115",
+    "flagembedding>=1.4.0",
+    "langchain-openai>=1.5.2",
+    "langchain-text-splitters>=1.1.2",
+    "langgraph>=1.2.11",
+    "markitdown>=0.1.7",
+    "markitdown-docx-image-plugin>=0.3.0",
+    # 锁 1.x：2.x 将 streamablehttp_client 改名 streamable_http_client 且不再支持 headers 参数，
+    # 百炼 MCP 接入（n04）基于 1.x API
+    "mcp>=1.10.0,<2.0",
+    "mineru-open-sdk>=0.2.5",
+    "minio>=7.2.20",
+    "openai>=3.3.0",
+    "pymilvus[model]>=3.0.1",
+    "pymongo>=4.17.0",
+    "python-dotenv>=1.2.3",
+    "python-multipart>=0.0.9",
+    # 提示词模板存放于 conf/prompts/*.yaml，由 conf/prompts/loader.py 加载
+    "pyyaml>=6.0",
+    "uvicorn[standard]>=0.30",
+]
+
+[project.optional-dependencies]
+# 说明：RAGAS 评估模块（eval/）不再声明于此可选组。
+# 原因：ragas 0.4.3 -> instructor 硬锁 openai<3，与主流程依赖 openai>=3.3.0 冲突，
+# 若保留会让 uv sync/uv run 解析失败。评估依赖收敛到 eval/requirements-eval.txt，
+# 在独立虚拟环境中安装，与主流程彻底隔离。详见 eval/requirements-eval.txt 顶部注释。
+
+[tool.uv]
+# magika 0.6.3 的 Windows wheel 含无效 scripts 残留（.tmp* 目录），导致 uv 在 win32 安装失败。
+# markitdown 0.1.7 锁定 magika<0.7，无法用 >=1.0 规避，故 override 到无缺陷的 0.6.2。
+override-dependencies = ["magika==0.6.2"]

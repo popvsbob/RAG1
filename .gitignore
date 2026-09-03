@@ -1,0 +1,59 @@
+# ==================== Python ====================
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv-eval/
+
+# ==================== 环境变量（含 API 密钥，严禁入库）====================
+.env
+
+# ==================== IDE / 编辑器 ====================
+.idea/
+.vscode/
+
+# ==================== 日志与临时文件 ====================
+*.log
+temp-files/
+nohup.out
+# 修改关键配置前生成的备份副本
+*.bak
+
+# ==================== 本地工作数据（WorkBuddy）====================
+.workbuddy/
+temp-files/
+
+# ==================== 前端 ====================
+frontend/node_modules/
+frontend/dist/
+frontend/*.local
+
+# ==================== 评估产物（跑批生成，不入库）====================
+eval/reports/
+eval/cache/
+eval/datasets/
+# EVAL_CACHE_DIR 默认 .cache/ragas（项目根），ragas DiskCache 产物
+.cache/
+
+# ==================== 冒烟/测试脚本（本地验证用，不入库）====================
+smoke_test_*.py
+
+# ==================== 开发过程文档（内部设计稿/实现稿/交接记录，不入库）====================
+# 根目录（AGENTS.md 为 AI 协作内部规范：含内网地址、本机路径与项目进度，不入库）
+AGENTS.md
+LANDING_v1.md
+RESUME_trip_rag*.md
+# md/（协作规范与调研笔记）
+md/
+# api/（设计稿与实现稿）
+api/DESIGN_*.md
+api/IMPL_*.md
+# agent/（设计稿与实现稿）
+agent/import_process/DESIGN_*.md
+agent/import_process/IMPL_*.md
+agent/query_process/IMPL_*.md
+agent/query_process/DESIGN_*.md
+# eval/（设计稿、实现稿与落地文档）
+eval/DESIGN_*.md
+eval/IMPL_*.md
+eval/RAGAS_LANDING_*.md

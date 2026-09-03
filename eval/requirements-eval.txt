@@ -1,0 +1,23 @@
+# RAGAS 离线评估（eval/）的隔离依赖。
+#
+# 为何独立于 pyproject 的 [project.optional-dependencies]？
+#   ragas 0.4.3 -> instructor -> 硬锁 openai<3.0.0；
+#   而主流程（检索链路）依赖 openai>=3.3.0。二者在同一解析空间内不可共存，
+#   会让 uv 在解析/重锁时全盘失败、连带主流程 `uv run uvicorn` 起不来。
+#
+# 因此评估依赖不再声明进 pyproject，改为在**独立虚拟环境**中按本文件安装，
+# 与主流程彻底隔离（该环境用 openai 2.x，不影响主流程的 3.x）。
+#
+# 用法（在隔离环境内）：
+#   python -m venv .venv-eval
+#   .venv-eval/Scripts/pip install -r eval/requirements-eval.txt
+#   .venv-eval/Scripts/python -m eval.main --dataset eval/datasets/sample_qa.jsonl --mode offline
+
+# ragas 锁 0.4.x：0.4 引入 collections 新指标体系；<0.5 规避小版本 API 断层
+ragas==0.4.3
+# ragas 0.4.3 在 langchain 1.x 体系下缺失的 vertexai 导入，由 eval/_ragas_compat.py 在 import 前 stub 兜底
+# 因此本文件按 langchain 1.x 体系装（与主流程一致），无需额外锁旧版本
+langchain>=1.0.0
+langchain-openai>=1.5.2
+# 该项目自身以可编辑方式安装（供 eval/* 的相对导入）
+# pip install -e . --no-deps
