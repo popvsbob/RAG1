@@ -95,7 +95,7 @@ class AppConfig:
         default_factory=lambda: os.getenv("INTENT_MODEL", "qwen3.5-2B")  # n01 第一次调用（意图识别）
     )
     main_model: str = field(
-        default_factory=lambda: os.getenv("MAIN_MODEL", "qwen3.5-27B")  # n01 第二次调用（联网判断）+ n07 答案生成
+        default_factory=lambda: os.getenv("MAIN_MODEL", "qwen3.5-9B")  # n01 第二次调用（联网判断）+ n07 答案生成
     )
     local_llm_base_url: str = field(
         default_factory=lambda: os.getenv("LOCAL_LLM_BASE_URL", "")  # 本地 serving 地址，如 http://127.0.0.1:8000/v1
@@ -294,7 +294,7 @@ class AppConfig:
         default_factory=lambda: os.getenv("EVAL_METRICS", "faithfulness,answer_relevancy,context_precision,context_recall")  # 逗号分隔的指标名
     )
     eval_dataset_path: str = field(
-        default_factory=lambda: os.getenv("EVAL_DATASET_PATH", "eval/datasets/sample_qa.jsonl")  # 默认测试集
+        default_factory=lambda: os.getenv("EVAL_DATASET_PATH", "")  # 默认测试集（JSONL 需自备，不入库；为空时告警提示）
     )
     eval_report_dir: str = field(
         default_factory=lambda: os.getenv("EVAL_REPORT_DIR", "eval/reports")  # 产物目录

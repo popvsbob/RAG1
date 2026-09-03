@@ -30,7 +30,7 @@ n07_import_milvus_node    写入 Milvus（标量字段：content/title/parent_ti
 ```
 n01_intent_recognition_node  入口：2B 模型一次 JSON 出改写/意图/参数delta/子查询/反问；
                              槽位参数每轮合并落库（MongoDB chat_session）；
-                             闲聊触发 27B 第二次调用判断是否联网
+                             闲聊触发 9B 第二次调用判断是否联网
 n02_vector_search_node       稠密检索：每子查询独立 search()，BGE-M3 稠密向量，
                              filter=destination in [城市, "UNKNOWN"]，limit=30
 n03_keyword_search_node      稀疏检索：继承 n02，词表级稀疏向量 + IP 度量
@@ -55,7 +55,7 @@ intent_recognition_node (n01)
                                                 └─ n04 MCP ──┘
 ```
 
-- 双模型：qwen3.5-2B（意图识别）/ qwen3.5-27B（答案生成），OpenAI 兼容 serving（`local_llm_base_url`）
+- 双模型：qwen3.5-2B（意图识别）/ qwen3.5-9B（答案生成），OpenAI 兼容 serving（`local_llm_base_url`）
 - 每子查询独立检索、独立融合、独立联网；多主题问题分解为最多 3 个子查询
 - 闲聊联网路径不经过 join/rrf/rerank（无本地检索，避免空跑）
 

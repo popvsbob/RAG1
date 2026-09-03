@@ -153,7 +153,7 @@ trip_rag/
 │   ├── config_eval.py              #   评估配置（env 驱动）
 │   ├── _ragas_compat.py            #   ragas 0.4.3 与 langchain 1.x 兼容 shim
 │   ├── requirements-eval.txt       #   评估依赖（独立 venv 安装，规避与主流程 openai 冲突）
-│   └── datasets/                   #   评估测试集（JSONL）
+│   └── datasets/                   #   评估测试集（JSONL，需自备，不入库）
 ├── frontend/                       # Vue3 前端
 │   └── src/
 │       ├── api/                    #   HTTP(http/chat/session/knowledge) / SSE(sse) / types
@@ -330,14 +330,23 @@ python -m venv .venv-eval
 # .venv-eval/bin/pip install -r eval/requirements-eval.txt
 ```
 
-准备测试集（JSONL）后（在隔离环境中运行）：
+**测试集不随仓库分发，需自备 JSONL**（一行一条，放于 `eval/datasets/` 下；完整字段定义与校验规则见 `eval/dataset_loader.py`）：
+
+```json
+{"id": "qa-001", "question": "大理古城到洱海怎么走最方便？", "reference": "可乘 8 路公交或打车约 20 分钟……", "destination": "大理", "intent": "qa"}
+```
+
+- `question` 必填；`reference` 可空（为空则该轮 `context_recall` 标 n/a）
+- `destination` / `intent` 可选，仅用于报告分组统计；非法行告警跳过，不中断整体加载
+
+准备完成后，在隔离环境中运行（把 `your_dataset.jsonl` 换成你的文件名）：
 
 ```bash
 # 离线评估（使用测试集已有的 answer/contexts）
-python -m eval.main --dataset eval/datasets/sample_qa.jsonl --mode offline
+python -m eval.main --dataset eval/datasets/your_dataset.jsonl --mode offline
 
 # 在线评估（跑真实查询链路采集上下文后再打分）
-python -m eval.main --dataset eval/datasets/sample_qa.jsonl --mode online
+python -m eval.main --dataset eval/datasets/your_dataset.jsonl --mode online
 
 # 干跑校验（只校验数据集与组件可用性，不调用 LLM）
 python -m eval.main --mode offline --dry-run

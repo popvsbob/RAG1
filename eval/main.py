@@ -2,14 +2,14 @@
 
 用法：
   # offline：只评估（需已有 samples.jsonl 或含 answer/contexts 的数据集）
-  python -m eval.main --dataset eval/datasets/sample_qa.jsonl --mode offline
+  python -m eval.main --dataset eval/datasets/your_dataset.jsonl --mode offline
 
   # online：跑真实检索链路再评估
-  python -m eval.main --dataset eval/datasets/sample_qa.jsonl --mode online --limit 10
+  python -m eval.main --dataset eval/datasets/your_dataset.jsonl --mode online --limit 10
 
   # 只跑部分指标 / 切换裁判
   python -m eval.main --mode offline --metrics faithfulness,context_recall \
-      --judge-provider local --judge-model qwen3.5-27B
+      --judge-provider local --judge-model qwen3.5-9B
 
   # 干跑：只校验数据集与组件可用性，不调 LLM
   python -m eval.main --mode offline --dry-run

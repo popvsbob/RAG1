@@ -4,7 +4,7 @@
 - 节点内两次 LLM 调用：
   ① intent_model（qwen3.5-2B）：一次 JSON 出 rewritten_query / intent / params_delta /
      sub_queries / clarify_question（解析失败重试 1 次，仍失败回退 qa + 原始查询）
-  ② main_model（qwen3.5-27B）：仅 intent=="chitchat" 触发，判断该闲聊是否需要联网（need_web）
+  ② main_model（qwen3.5-9B）：仅 intent=="chitchat" 触发，判断该闲聊是否需要联网（need_web）
 - 参数合并每轮落库（merge_and_save_session_params），与是否反问解耦；意图切换时旧意图槽位清空
 - 反问判定：planning/qa 合并后必填槽位（destination）仍缺失 → 保留 LLM 反问文本；chitchat 不反问
 - 反问文本由 n07 透传直出，全程不再调模型
@@ -77,7 +77,7 @@ class IntentRecognitionNode(BaseNode):
         if intent == "chitchat" or self._required_slots_filled(intent, params):
             clarify_question = ""
 
-        # 7. 第二次 LLM 调用（仅 chitchat 触发，main_model=27B）：判断是否需要联网
+        # 7. 第二次 LLM 调用（仅 chitchat 触发，main_model=9B）：判断是否需要联网
         need_web = False
         if intent == "chitchat":
             need_web = self._judge_web_need(original_query, chat_history)
@@ -275,7 +275,7 @@ class IntentRecognitionNode(BaseNode):
 
         return out or fallback
 
-    # ==================== 第二次调用：闲聊联网判断（27B） ====================
+    # ==================== 第二次调用：闲聊联网判断（9B） ====================
 
     def _judge_web_need(self, query: str, chat_history: list) -> bool:
         """闲聊联网判断：需要最新信息 → True。调用失败降级 False（不联网直答）。"""

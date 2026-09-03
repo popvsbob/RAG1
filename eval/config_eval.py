@@ -25,7 +25,7 @@ class EvalConfig:
     include_web: bool = False               # 联网内容是否计入上下文
     persist_history: bool = False           # 跑图是否写 Mongo 历史
     metrics: List[str] = None               # 启用指标（逗号拆分）
-    dataset_path: str = "eval/datasets/sample_qa.jsonl"
+    dataset_path: str = ""                  # 测试集路径（JSONL 需自备，不入库；为空时告警提示）
     report_dir: str = "eval/reports"
     cache_dir: str = ".cache/ragas"
 

@@ -6,7 +6,7 @@
   2. chitchat：无 web_docs → 推荐引导直答（不带引用）；有 web_docs → 小结联网信息 + 文末参考来源
   3. planning → 一次性 CoT：本地切片 + 天气 + 联网三个独立区块，行内 [n] 引用 + 文末参考来源
   4. qa → 知识问答：本地切片 + 联网区块，行内 [n] 引用 + 文末参考来源
-- LLM：全部用 main_model（qwen3.5-27B，本地 serving）
+- LLM：全部用 main_model（qwen3.5-9B，本地 serving）
 - 引用规则：上下文每条自带编号 [n]（本地区块从 1 编，web 接续），行内标 [n]；
   文末参考来源：本地=「文件标题 > 章节标题」，web=「标题 - URL」
 - 历史回填（所有分支都写）：user + assistant 两条（destinations/intent 一并入库）
